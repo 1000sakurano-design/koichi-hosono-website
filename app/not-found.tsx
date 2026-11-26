@@ -1,0 +1,1 @@
+export default function NotFound(){return <main id="main" className="section"><p className="eyebrow">404 / PAGE NOT FOUND</p><h1 style={{fontSize:'clamp(30px,5vw,70px)',margin:'25px 0'}}>ページが見つかりません</h1><p>URLをご確認いただくか、ホームページからご覧ください。</p><a className="arrow-link" href="/" style={{marginTop:30}}>BACK TO HOME <span>↗</span></a></main>}
