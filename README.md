@@ -191,3 +191,4 @@ npm run check:production
 - https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
 - https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 - https://resend.com/docs/send-with-nodejs
+Production deployment via Vercel.
