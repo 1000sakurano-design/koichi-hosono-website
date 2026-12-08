@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ProfilePage, WorksPage, SchedulePage, GalleryPage, LessonPage, ContactPage } from '@/components/site-pages';
+import { ProfilePage, GalleryPage, LessonPage, ContactPage } from '@/components/site-pages';
 const pages = {
  profile: { title: 'Profile', description: '打楽器奏者・ドラマー 細野幸一のプロフィール。経歴、受賞歴。', component: ProfilePage },
- works: { title: 'Works', description: '細野幸一の演奏・録音実績。ソロ、現代音楽、アンサンブル、オーケストラ、映画・TV・アニメのレコーディング。', component: WorksPage },
- schedule: { title: 'Schedule', description: '細野幸一の今後の出演予定。日時・会場・チケット情報をご案内します。', component: SchedulePage },
  gallery: { title: 'Gallery', description: '細野幸一の演奏写真・ポートレート。', component: GalleryPage },
  lesson: { title: 'Lesson', description: '打楽器・ドラム・マリンバの個人レッスン、出張レッスン。群馬県太田市 STUDIO OCTA。', component: LessonPage },
  contact: { title: 'Contact', description: '細野幸一への演奏依頼、レコーディング、レッスン、その他のお問い合わせ。', component: ContactPage },
