@@ -1,3 +1,4 @@
+import {imageSources, localImages, type ProjectImages} from './image-input.ts';
 type Cell = string | number | boolean | null;
 type Row = Record<string, Cell>;
 export type Feed = 'events' | 'works';
@@ -28,18 +29,6 @@ function link(v:Cell) {
   } catch {}
   return '';
 }
-const images:Record<string,string>={
- '1Pz8K_ldHOa3X9SMyvPs0EIx-18xlqSmF':'extra1',
- '1uKIHBs-q_6h6ugt_vEtZrtFBAbsNTb6y':'extra2',
- '1-PPlECcCfaaPIigg9ZPkGaW-jO64zD-O':'extra3',
- '1iSYN8fKuJ4rViEAT-P21UcJvuuH_-YQt':'14',
-};
-function image(v:Cell) {
-  const file=str(v).split(/[,\n]/)[0].trim();
-  const id=file.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
-  if(id && Object.hasOwn(images,id))return '/images/'+images[id]+'-1600.webp';
-  return /^\/images\/[a-z0-9_-][a-z0-9_.-]*\.(webp|jpg|jpeg|png|avif)$/i.test(file) ? file : '';
-}
 function category(c:string) {
   if(/recording|film|movie|anime|album|blu-?ray|\btv\b|録音|レコーディング|映画|アニメ|アルバム|テレビ|映像/i.test(c))return 'recording';
   if(/orchestra|オーケストラ/i.test(c))return 'orchestra';
@@ -58,26 +47,28 @@ function published(grid:Cell[][],required:string[]) {
     .map(row=>Object.fromEntries(headers.map((k,i)=>[k,row[i]])) as Row)
     .filter(row=>str(row.TITLE));
 }
-export function eventRows(grid:Cell[][]) {
+export function eventRows(grid:Cell[][], project:ProjectImages=localImages) {
   return published(grid,['DATE']).map(r=>{
     const status=str(r.STATUS).toLowerCase();
+    const images=project(imageSources(Object.hasOwn(r,'IMAGE FILE') ? r['IMAGE FILE'] : r.IMAGE));
     return {DATE:date(r.DATE),TITLE:str(r.TITLE),VENUE:str(r.VENUE),CITY:str(r.CITY),
       OPEN:time(r.OPEN),START:time(r.START),ROLE:str(r.ROLE),DESCRIPTION:str(r.DESCRIPTION),
-      ticket:link(r['TICKET URL']),official:link(r['OFFICIAL URL']),image:image(r.IMAGE),
+      ticket:link(r['TICKET URL']),official:link(r['OFFICIAL URL']),images,image:images[0] || '',
       STATUS:['cancelled','canceled','中止'].includes(status)?'Cancelled':
         ['finished','終了'].includes(status)?'Finished':!status||['upcoming','予定'].includes(status)?'Upcoming':''};
   }).filter(e=>e.DATE && e.STATUS).sort((a,b)=>a.DATE.localeCompare(b.DATE)||a.START.localeCompare(b.START));
 }
-export function workRows(grid:Cell[][]) {
+export function workRows(grid:Cell[][], project:ProjectImages=localImages) {
   return published(grid,['CATEGORY']).map((r,i)=>{
     const label=str(r.CATEGORY), d=date(r.DATE);
     const file=str(r['IMAGE FILE']);
+    const images=project(imageSources(file));
     // The existing Merkin Hall link was entered in IMAGE FILE.
     const legacy=file.startsWith('https://www.kaufmanmusiccenter.org/mch/event/')?link(file):'';
     return {id:'work-'+i, YEAR:str(r.YEAR)||d.slice(0,4),DATE:d||str(r.DATE),CATEGORY:label,
       category:category(label),TITLE:str(r.TITLE),ROLE:str(r.ROLE),VENUE:str(r.VENUE),
       city:str(r['CITY / COUNTRY']),DESCRIPTION:str(r.DESCRIPTION),official:link(r['OFFICIAL URL'])||legacy,
-      image:image(file),featured:r.FEATURED===true||['YES','TRUE'].includes(str(r.FEATURED).toUpperCase())};
+      images,image:images[0] || '',featured:r.FEATURED===true||['YES','TRUE'].includes(str(r.FEATURED).toUpperCase())};
   });
 }
 export type EventItem = ReturnType<typeof eventRows>[number];
