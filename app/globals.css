@@ -107,3 +107,13 @@
 .gallery-track .photo-rotated{container-type:size;position:relative}
 .gallery-track .photo-rotated img,.lightbox .photo-rotated img{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(-90deg);object-fit:contain}
 .lightbox-photo.photo-rotated{position:relative;container-type:size;width:min(54vh,90vw);height:min(72vh,120vw);margin:auto}
+
+/* Footer controls and the independent analytics preference. */
+.footer-privacy{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.settings-link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:.4rem 0;cursor:pointer}
+.consent-panel{position:fixed;z-index:1000;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(380px,calc(100vw - 24px));max-height:75dvh;overflow:auto;padding:20px;background:var(--paper,#faf9f6);color:var(--ink,#222);border:1px solid var(--line,#ccc);box-shadow:0 3px 18px #0002;font-size:14px;line-height:1.6;text-align:left;letter-spacing:normal;text-transform:none}
+.consent-panel p{margin:.6em 0}.consent-panel a,.privacy-page a,.form-privacy a{text-decoration:underline;text-underline-offset:.2em}
+.consent-panel div{display:flex;gap:10px;margin-top:12px}.consent-panel button{flex:1;font:inherit;background:transparent;color:inherit;border:1px solid currentColor;padding:9px;min-height:44px;cursor:pointer}
+.privacy-page section{max-width:47rem;margin:2.5rem auto 4rem;line-height:1.9}
+.privacy-page section h2{font-size:clamp(20px,3vw,30px);margin-bottom:1rem}.privacy-page section p+p{margin-top:1rem}.form-privacy{font-size:.85rem;margin-bottom:1rem}
+@media(max-width:650px){.footer-bottom{flex-wrap:wrap;gap:16px}.footer-privacy{font-size:12px}}

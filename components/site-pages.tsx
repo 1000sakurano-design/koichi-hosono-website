@@ -1,12 +1,13 @@
 import {getEvents,getWorks} from '@/lib/sheets';
 import {splitEvents} from '@/lib/sheet-data';
 import {ScheduleList,Selected,Feature,Unavailable} from './feed-sections';
+import {photoSrcSet} from '@/lib/photo-srcset';
 import dimensions from '@/content/image-dimensions.json';
 import { ContactForm, Gallery, WorkArchive } from './site-interactive';
 import { SocialLinks } from './site-shell';
 
 function ArrowLink({href,children,external=false}:{href:string;children:React.ReactNode;external?:boolean}) {return <a className="arrow-link" href={href} {...(external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{children}<span aria-hidden="true">{external?'↗':'↗'}</span></a>}
-function Photo({id,alt,className='',eager=false,sizes='(max-width: 700px) 100vw, 65vw'}:{id:string;alt:string;className?:string;eager?:boolean;sizes?:string}){const size=dimensions[id as keyof typeof dimensions];return <img width={size?.width} height={size?.height} className={className} src={`/images/${id}-1600.webp`} srcSet={`/images/${id}-720.webp 720w, /images/${id}-1600.webp 1600w`} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'} decoding="async"/>}
+function Photo({id,alt,className='',eager=false,sizes='(max-width: 700px) 100vw, 65vw'}:{id:string;alt:string;className?:string;eager?:boolean;sizes?:string}){const size=dimensions[id as keyof typeof dimensions];return <img width={size?.width} height={size?.height} className={className} src={`/images/${id}-1600.webp`} srcSet={photoSrcSet(id as keyof typeof dimensions)} sizes={sizes} alt={alt} loading={eager?'eager':'lazy'} fetchPriority={eager?'high':'auto'} decoding="async"/>}
 function PageTitle({title,jp,number}:{title:string;jp:string;number:string}){return <div className={`page-title${title==='Contact'?' contact-title':''}`}><div><p className="eyebrow">KOICHI HOSONO <span>／ {number}</span></p><h1>{title}<span>{jp}</span></h1></div><span className="page-title-mark" aria-hidden="true">↘</span></div>}
 function SectionHeading({title,jp,number,href,link}:{title:string;jp?:string;number?:string;href?:string;link?:string}){return <div className="section-heading"><div>{number&&<p className="eyebrow">{number}</p>}<h2>{title}</h2>{jp&&<p className="section-jp">{jp}</p>}</div>{href&&<ArrowLink href={href}>{link||'VIEW ALL'}</ArrowLink>}</div>}
 function ContactCTA(){return <section className="contact-cta"><p className="eyebrow">GET IN TOUCH</p><div><h2><a href="/contact">Contact<span aria-hidden="true">↗</span></a></h2><p>演奏・レコーディングのご依頼、<br/>レッスンのお問い合わせはこちらから。</p></div></section>}

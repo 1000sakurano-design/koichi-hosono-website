@@ -4,6 +4,9 @@ import './fonts.css';
 import './globals.css';
 import { siteSettings } from '@/lib/site-config';
 const site = siteSettings();
+const configuredId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '';
+const analyticsId = process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV === 'production'
+  && site.indexable && /^G-[A-Z0-9]+$/.test(configuredId) ? configuredId : '';
 export const metadata: Metadata = {
  metadataBase: site.url,
  title: { default: '細野幸一 | Koichi Hosono — Percussionist / Drummer', template: '%s | 細野幸一 Koichi Hosono' },
@@ -12,5 +15,5 @@ export const metadata: Metadata = {
  twitter: { card: 'summary_large_image' }, robots: { index: site.indexable, follow: site.indexable }, icons: { icon: '/favicon.svg' },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
- return <html lang="ja"><body id="top"><a className="skip-link" href="#main">本文へ移動</a><Header />{children}<Footer /></body></html>;
+ return <html lang="ja"><body id="top"><a className="skip-link" href="#main">本文へ移動</a><Header />{children}<Footer analyticsId={analyticsId} origin={site.url.origin}/></body></html>;
 }

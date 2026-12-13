@@ -1,3 +1,4 @@
+import {photoSrcSet} from '@/lib/photo-srcset';
 import dimensions from '@/content/image-dimensions.json';
 import type { EventItem, Work } from '@/lib/sheet-data';
 
@@ -5,7 +6,7 @@ function FeedImage({src,alt}:{src:string;alt:string}){
   const id=src.match(/^\/images\/([\w-]+)-1600\.webp$/)?.[1];
   const size=id?dimensions[id as keyof typeof dimensions]:undefined;
   return <img src={src} alt={alt} loading="lazy" decoding="async" width={size?.width} height={size?.height}
-    srcSet={size?('/images/'+id+'-720.webp 720w, '+src+' 1600w'):undefined}
+    srcSet={size?photoSrcSet(id as keyof typeof dimensions):undefined}
     sizes={size?'(max-width: 700px) 100vw, 65vw':undefined}/>;
 }
 

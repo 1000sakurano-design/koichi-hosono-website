@@ -17,7 +17,7 @@ const server=spawn(process.execPath,['node_modules/next/dist/bin/next','start','
 });
 let logs='';server.stdout.on('data',x=>logs+=x);server.stderr.on('data',x=>logs+=x);
 const {url:canonical,indexable}=siteSettings();
-const routes=['/','/profile','/schedule','/works','/gallery','/lesson','/contact'];
+const routes=['/','/profile','/schedule','/works','/gallery','/lesson','/contact','/privacy'];
 const htmls=new Map();
 let checks=0;
 async function get(path,status=200){const r=await fetch(new URL(path,base));assert.equal(r.status,status,path);checks++;return r}
@@ -53,8 +53,9 @@ try {
   const r=await get('/fonts/'+file);assert.equal(Buffer.from(await r.arrayBuffer()).subarray(0,4).toString(),'wOF2');
  }
  const fonts=await readFile('app/fonts.css','utf8');
- for(const m of fonts.matchAll(/url\(([^)]+)\)/g))assert.ok(m[1].startsWith('/fonts/'));
+ for(const m of fonts.matchAll(/url\(([^)]+)\)/g)){assert.ok(m[1].startsWith('/fonts/'));await readFile('public'+m[1]);}
  await get('/favicon.svg');
+ await get('/google2533d59031b5483d.html');
  for(const invalid of ['/no-such-page','/__proto__','/constructor'])await get(invalid,404);
  const robots=await (await get('/robots.txt')).text();
  const sitemap=await (await get('/sitemap.xml')).text();
