@@ -1,3 +1,4 @@
+import {HeroSlideshow} from './hero-slideshow';
 import {SheetPhotos} from './sheet-photos';
 import {getEvents,getWorks} from '@/lib/sheets';
 import {splitEvents} from '@/lib/sheet-data';
@@ -14,7 +15,13 @@ function SectionHeading({title,jp,number,href,link}:{title:string;jp?:string;num
 function ContactCTA(){return <section className="contact-cta"><p className="eyebrow">GET IN TOUCH</p><div><h2><a href="/contact">Contact<span aria-hidden="true">↗</span></a></h2><p>演奏・レコーディングのご依頼、<br/>レッスンのお問い合わせはこちらから。</p></div></section>}
 export async function HomePage(){
 const [events,works]=await Promise.all([getEvents(),getWorks()]);
-const {upcoming}=splitEvents(events??[]);return <main id="main" className="home-page"><section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow hero-kicker">PERCUSSIONIST / DRUMMER</p><h1 id="hero-title">KOICHI<br/>HOSONO</h1><p className="hero-jp">細野 幸一</p><a className="hero-scroll" href="#introduction">EXPLORE <span>↓</span></a></div><figure className="hero-image"><Photo id="3" alt="さまざまな打楽器を並べたステージで、マレットを使って演奏する細野幸一" eager sizes="100vw"/><figcaption>© Tomoko Hidaki</figcaption></figure></section>
+const {upcoming}=splitEvents(events??[]);return <main id="main" className="home-page"><section className="hero" aria-labelledby="hero-title"><HeroSlideshow/>
+  <div className="hero-copy">
+    <p className="eyebrow hero-kicker">PERCUSSIONIST / DRUMMER</p>
+    <h1 id="hero-title">KOICHI HOSONO</h1>
+    <p className="hero-jp">細野 幸一</p>
+  </div>
+  <a className="hero-scroll" href="#introduction">EXPLORE <span aria-hidden="true">↓</span></a></section>
 <section className="introduction section" id="introduction"><p className="eyebrow section-index">01 / INTRODUCTION</p><div className="intro-content"><h2>Profile</h2><p>打楽器奏者・ドラマー。<br/>現代音楽、アンサンブル、オーケストラから、<br className="desktop-br"/>映画・TV・アニメのレコーディングまで。</p><p className="muted intro-small">群馬県太田市出身。洗足学園音楽大学を首席で卒業、同大学院修士課程修了。国内外での公演とレコーディングを中心に活動。</p><ArrowLink href="/profile">PROFILE</ArrowLink></div></section>
 <section className="selected section"><SectionHeading title="Selected Works" jp="演奏とレコーディング" number="02 / WORKS" href="/works" link="ALL WORKS"/><Selected works={works}/></section>
 <section className="schedule-home section"><SectionHeading title="Upcoming" jp="今後の出演予定" number="03 / SCHEDULE" href="/schedule" link="ALL SCHEDULE"/>{events?<ScheduleList events={upcoming.slice(0,3)}/>:<Unavailable/>}</section>
